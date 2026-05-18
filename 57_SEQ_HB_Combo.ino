@@ -16,12 +16,12 @@ const bool DEBUG_MODE = false;
 const bool ENABLE_HANDBRAKE = true;
 const bool ENABLE_BUTTON_1 = true;
 const bool ENABLE_BUTTON_2 = true;
-const bool ENABLE_BUTTON_3 = false;
+const bool ENABLE_BUTTON_3 = true;
 
 // Pin definitions
 const int HANDBRAKE_PIN = A3;
-const int BUTTON_1_PIN = 2;
-const int BUTTON_2_PIN = 3;
+const int BUTTON_1_PIN = 3;
+const int BUTTON_2_PIN = 2;
 const int BUTTON_3_PIN = 4;
 
 // Handbrake calibration values (adjust these based on your sensor)
@@ -88,7 +88,7 @@ void setup() {
   Joystick.begin();
   
   // Set brake axis range
-  Joystick.setBrakeRange(0, 1023);
+  Joystick.setBrakeRange(-127, 127);
 }
 
 void loop() {
@@ -100,7 +100,7 @@ void loop() {
     int handbrakeConstrained = constrain(handbrakeRaw, HANDBRAKE_MIN, HANDBRAKE_MAX);
     
     // Map from calibrated range (186-859) to full output range (0-1023)
-    int handbrakeValue = map(handbrakeConstrained, HANDBRAKE_MIN, HANDBRAKE_MAX, 0, 1023);
+    int handbrakeValue = map(handbrakeConstrained, HANDBRAKE_MIN, HANDBRAKE_MAX, 127, -127);
     
     // Debug output
     if (DEBUG_MODE && (millis() - lastDebugTime) >= DEBUG_INTERVAL) {
